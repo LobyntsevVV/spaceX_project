@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+
+{% block title %}Заявка{% endblock %}
+
+{% block content %}
+
+<div class="request-page">
+
+    <div class="request-date">
+        2026-01-01, потребуется ракет: 2
+    </div>
+
+    {% for order in orders %}
+    <div class="request-card">
+
+        <img class="request-image"
+             src="{{ order.file_url }}"
+             alt="{{ order.title }}">
+
+        <div class="request-info">
+            <div>{{ order.title }}</div>
+            <div>Масса: {{ order.weight }}</div>
+            <div>Объем: {{ order.volume }}</div>
+        </div>
+
+        <div class="request-count">
+            1 шт.
+        </div>
+
+    </div>
+    {% endfor %}
+
+</div>
+
+{% endblock %}

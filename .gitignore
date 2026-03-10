@@ -1,0 +1,29 @@
+# Python
+*.pyc
+__pycache__/
+
+# Django
+*.sqlite3
+db.sqlite3
+/media
+/staticfiles
+
+# Migrations (можно исключить, если не хочешь загружать)
+*/migrations/*.py
+*/migrations/*.pyc
+!*/migrations/__init__.py
+
+# Environment
+.venv/
+.env
+
+# Docker
+docker-compose.override.yml
+*.log
+
+# IDE
+.vscode/
+.idea/
+
+# Mac
+.DS_Store

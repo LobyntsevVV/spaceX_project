@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+
+{% block title %}Список товаров{% endblock %}
+
+{% block content %}
+<div class="trashbox">
+    <a href="{% url 'spacex_request' %}">
+        <img src="{{ data.trashbox.file_url }}" alt="trash">
+    </a>
+    <div class="trash-count">{{ data.trashbox.count }}</div>
+</div>
+
+    <form action="{% url 'sendText' %}" method="post" enctype="multipart/form-data" class="search-form">
+    {% csrf_token %}
+    <input class="search-input"
+        name="text"
+        type="text"
+        placeholder="Поиск"
+        value="{{ request.POST.text|default:'' }}">
+    <button type="submit" class="search-button">
+        <img src="{{ data.search.file_url }}" alt="search" class="search-icon">
+    </button>
+    </form>
+
+<div class="space">
+    <div class="container">
+        {% for order in data.orders %}
+            <div class="card">
+                <div class="card-title">{{ order.title }}</div>
+                <img src="{{ order.file_url }}">
+                <div class="card-info">
+                    Масса: {{ order.weight }}<br>
+                    Объем: {{ order.volume }}
+                </div>
+                <a href="/order/{{ order.id }}" class="card-button">Подробнее</a>
+            </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
