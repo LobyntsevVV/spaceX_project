@@ -19,8 +19,9 @@ body{
     justify-content: flex-end;
     padding: 20px;
 }
-.home {
-    color: #EBE0E0;
+.home img{
+    width: 60px;   /* уменьшает картинку */
+    height: 60px;
 }
 .container{
     display: grid;
@@ -79,8 +80,8 @@ body{
 
 .trashbox {
     position: fixed;
-    right: 23px;
-    top: 40px;
+    right: 21px;
+    top: 100px;
     width: 60px;
     display: flex;
     flex-direction: column;

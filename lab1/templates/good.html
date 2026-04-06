@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ data.good.title }}{% endblock %}
+
+{% block content %}
+{% if data.good %}
+
+<div class="reel-wrapper">
+    <div class="reel-card">
+
+        {% if data.good.id == 5 %}
+            <video class="reel-video" controls>
+                <source src="{{ 'http://localhost:9000/lab1/video.mp4' }}" type="video/mp4">
+                Ваш браузер не поддерживает воспроизведение видео.
+            </video>
+        {% else %}
+            <img class="reel-image"
+                 src="{{ data.good.file_url }}"
+                 alt="{{ data.good.title }}">
+        {% endif %}
+
+        <div class="reel-overlay">
+            <div class="reel-title">{{ data.good.title }}</div>
+
+            <div class="reel-info">
+                Масса: {{ data.good.weight }}<br>
+                Объем: {{ data.good.volume }}
+            </div>
+        </div>
+
+    </div>
+</div>
+
+{% else %}
+<p>Товар с указанным ID не найден.</p>
+{% endif %}
+{% endblock %}

@@ -20,7 +20,7 @@ from lab1 import views
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('', views.GetOrders, name='orders'),
-    path('order/<int:id>/', views.GetOrder, name='file_url'),
+    path('good/<int:id>/', views.GetOrder, name='file_url'),
     path('sendText', views.sendText, name='sendText'),
-    path('spacex_request', views.spacex_request, name='spacex_request'),
+    path('Starship_delivery/<int:id>/', views.Starship_delivery, name='Starship_delivery'),
 ]
