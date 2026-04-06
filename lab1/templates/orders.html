@@ -4,7 +4,7 @@
 
 {% block content %}
 <div class="trashbox">
-    <a href="{% url 'spacex_request' %}">
+    <a href="{% url 'Starship_delivery' 1 %}">
         <img src="{{ data.trashbox.file_url }}" alt="trash">
     </a>
     <div class="trash-count">{{ data.trashbox.count }}</div>
@@ -24,15 +24,15 @@
 
 <div class="space">
     <div class="container">
-        {% for order in data.orders %}
+        {% for good in data.orders %}
             <div class="card">
-                <div class="card-title">{{ order.title }}</div>
-                <img src="{{ order.file_url }}">
+                <div class="card-title">{{ good.title }}</div>
+                <img src="{{ good.file_url }}">
                 <div class="card-info">
-                    Масса: {{ order.weight }}<br>
-                    Объем: {{ order.volume }}
+                    Масса: {{ good.weight }}<br>
+                    Объем: {{ good.volume }}
                 </div>
-                <a href="/order/{{ order.id }}" class="card-button">Подробнее</a>
+                <a href="/good/{{ good.id }}" class="card-button">Подробнее</a>
             </div>
         {% endfor %}
     </div>

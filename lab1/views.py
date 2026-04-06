@@ -48,6 +48,14 @@ SEARCH_DATA = {
     'file_url': 'http://localhost:9000/lab1/search.png'
 }
 
+Starship_request = {
+    'date': date.today(),
+    'description': 'до северной станции',
+    'result': {
+        'count': 2,
+        'id': 1
+    }
+}
 def GetOrders(request):
     return render(request, 'orders.html', {
         'data': {
@@ -58,18 +66,26 @@ def GetOrders(request):
     })
 
 def GetOrder(request, id):
-    order = next((item for item in Starship_goods if item['id'] == id), None)
+    good = next((item for item in Starship_goods if item['id'] == id), None)
     context = {
         'data': {
-            'order': order,
+            'good': good,
             'id': id
         }
     }
-    return render(request, 'order.html', context)
+    return render(request, 'good.html', context)
 
-def spacex_request(request):
+def Starship_delivery(request, id):
     orders = Starship_goods[:2]
-    return render(request, 'spacex_delivery_request.html', {'orders': orders})
+    context = {
+        'orders': orders,
+        'date': Starship_request['date'],
+        'id': Starship_request['result']['id'],
+        'count': Starship_request['result']['count'],
+        'description': Starship_request['description'],
+
+    }
+    return render(request, 'spacex_delivery_request.html', context)
 
 def sendText(request):
     if request.method == 'POST':
