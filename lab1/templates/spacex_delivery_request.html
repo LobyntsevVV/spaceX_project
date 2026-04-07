@@ -7,7 +7,7 @@
 <div class="request-page">
 
     <div class="request-date">
-        {{ date }}, {{ description }}, потребуется ракет: {{ count }}
+        {{ date }}, {{ description }}, потребуется ракет: {{ count }}<br>
     </div>
 
     {% for order in orders %}
@@ -24,11 +24,16 @@
         </div>
 
         <div class="request-count">
-            1 шт.
+            {{ order.count }} шт.
         </div>
 
     </div>
     {% endfor %}
+
+    <form action="{% url 'delete_request' id %}" method="post">
+        {% csrf_token %}
+        <button type="submit" class="card-button">Удалить заявку</button>
+    </form>
 
 </div>
 

@@ -4,19 +4,24 @@
 
 {% block content %}
 <div class="trashbox">
-    <a href="{% url 'Starship_delivery' 1 %}">
-        <img src="{{ data.trashbox.file_url }}" alt="trash">
-    </a>
+    {% if data.trashbox.active %}
+        <a href="{% url 'Starship_delivery' data.trashbox.request_id %}">
+            <img src="{{ data.trashbox.file_url }}" alt="trash">
+        </a>
+    {% else %}
+        <div class="trashbox-inactive">
+            <img src="{{ data.trashbox.file_url }}" alt="trash">
+        </div>
+    {% endif %}
     <div class="trash-count">{{ data.trashbox.count }}</div>
 </div>
 
-    <form action="{% url 'sendText' %}" method="post" enctype="multipart/form-data" class="search-form">
-    {% csrf_token %}
+    <form action="{% url 'orders' %}" method="get" class="search-form">
     <input class="search-input"
-        name="text"
+        name="q"
         type="text"
         placeholder="Поиск"
-        value="{{ request.POST.text|default:'' }}">
+        value="{{ request.GET.q|default:'' }}">
     <button type="submit" class="search-button">
         <img src="{{ data.search.file_url }}" alt="search" class="search-icon">
     </button>
@@ -32,7 +37,13 @@
                     Масса: {{ good.weight }}<br>
                     Объем: {{ good.volume }}
                 </div>
-                <a href="/good/{{ good.id }}" class="card-button">Подробнее</a>
+                <div class="card-actions">
+                    <form action="{% url 'add_to_cart' good.id %}" method="post">
+                        {% csrf_token %}
+                        <button type="submit" class="card-action-button">Добавить</button>
+                    </form>
+                    <a href="/good/{{ good.id }}" class="card-action-button">Подробнее</a>
+                </div>
             </div>
         {% endfor %}
     </div>

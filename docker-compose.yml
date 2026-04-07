@@ -11,7 +11,7 @@ x-minio-common: &minio-common
   # чтобы они могли связаться между собой
   # если сломается одна из нод,
   # остальные ноды это поймут и будут предпринимать действия чтобы сохранить файлы
-  command: server --console-address ":9001" http://minio{1...4}/data{1...2} 
+  command: server --console-address ":9001" http://minio{1...4}/data{1...2}
   environment: # env конфигурация, подробнее: https://github.com/KaymeKaydex/web-2022/tree/go-lab2/tutorials/lab2/golang#поговорим-про-переменные-окружения
     MINIO_ACCESS_KEY: minio # пароль админа
     MINIO_SECRET_KEY: minio124 # логин админа
@@ -31,6 +31,24 @@ x-minio-common: &minio-common
 # используя обратный прокси-сервер nginx, балансировку нагрузки, вы можете получить доступ
 # через порт 9000.
 services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: spacex
+      POSTGRES_USER: spacex
+      POSTGRES_PASSWORD: spacex
+    ports:
+      - "5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  adminer:
+    image: adminer:4
+    ports:
+      - "8080:8080"
+    depends_on:
+      - db
+
   minio1:
     <<: *minio-common
     hostname: minio1 # указываем что адрес внутри подсети docker будет http://minio1:9000/ и на порту 9001 для админки соотвественно
@@ -59,16 +77,16 @@ services:
       - data4-1:/data1
       - data4-2:/data2
 
-  nginx: # наш еще один сервис в подсети docker будет nginx 
+  nginx: # наш еще один сервис в подсети docker будет nginx
     image: nginx:1.19.2-alpine # исходники сервиса взять отсюда
     hostname: nginx # hostname внутри подсети docker будет nginx
     volumes:
-      # куда физически переадресовать* память(в какие разделы) из виртуальной(в докере) на вашу машину. по сути это работает как хард линк на файл/папку. 
+      # куда физически переадресовать* память(в какие разделы) из виртуальной(в докере) на вашу машину. по сути это работает как хард линк на файл/папку.
       # доступ даем на ro (read only)
-      - ./nginx.conf:/etc/nginx/nginx.conf:ro 
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
     ports:
       - "9000:9000" # форвардим порт 9000 из нашей локальной сети(localhost) (forward port) на исхоодный(внутри подсети docker)(source port)
-      - "9001:9001" # левый порт - порт вашей локальной сети компьютера, таргетный. порт справа - соурс порт - порт внутри подсети докера. 
+      - "9001:9001" # левый порт - порт вашей локальной сети компьютера, таргетный. порт справа - соурс порт - порт внутри подсети докера.
     depends_on: # не запускай nginx пока не запустится весь кластер minio
       - minio1
       - minio2
@@ -78,6 +96,7 @@ services:
 ## По умолчанию в этой конфигурации используется локальный драйвер docker по умолчанию,
 ## Для пользовательских томов замените на конфигурацию драйвера тома.
 volumes:
+  pgdata:
   data1-1:
   data1-2:
   data2-1:

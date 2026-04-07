@@ -19,8 +19,9 @@ from django.urls import path
 from lab1 import views
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('', views.GetOrders, name='orders'),
-    path('good/<int:id>/', views.GetOrder, name='file_url'),
-    path('sendText', views.sendText, name='sendText'),
-    path('Starship_delivery/<int:id>/', views.Starship_delivery, name='Starship_delivery'),
+    path('', views.get_goods, name='orders'),
+    path('good/<int:id>/', views.get_good, name='good'),
+    path('Starship_delivery/<int:id>/', views.get_request, name='Starship_delivery'),
+    path('cart/add/<int:good_id>/', views.add_to_cart, name='add_to_cart'),
+    path('request/<int:request_id>/delete/', views.delete_request, name='delete_request'),
 ]
