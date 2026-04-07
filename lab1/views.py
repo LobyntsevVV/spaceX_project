@@ -133,7 +133,6 @@ def get_request(request, id: int):
         "id": delivery.id,
         "count": rockets_needed,
         "description": delivery.destination,
-        "formula": "rockets_needed = ceil(total_weight_kg / 1000)",
         "total_weight": total_weight,
     }
     return render(request, "spacex_delivery_request.html", context)

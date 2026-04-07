@@ -67,10 +67,6 @@ class SpacexDelivery(models.Model):
         return f"Delivery #{self.pk} ({self.status})"
 
     def calculate_rockets_needed(self) -> int:
-        """
-        Formula (demo): 1 rocket can carry 1000 kg total payload.
-        rockets_needed = ceil(total_weight_kg / 1000)
-        """
         total_weight = sum(i.good.weight * i.count for i in self.items.select_related("good").all())
         total_volume = sum(i.good.volume * i.count for i in self.items.select_related("good").all())
         rockets_by_weight = (total_weight + 999) // 1000
