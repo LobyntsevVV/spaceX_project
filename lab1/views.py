@@ -105,7 +105,7 @@ def get_request(request, id: int):
     if delivery.status == SpacexDelivery.Status.DELETED:
         raise Http404()
 
-    items = delivery.items.select_related("good").order_by("position", "id")
+    items = delivery.items.select_related("good").order_by("id")
     orders = [
         {
             "title": i.good.name,

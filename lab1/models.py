@@ -19,11 +19,10 @@ class Good(models.Model):
         DELETED = "deleted", "deleted"
 
     name = models.CharField(max_length=50)
-    description = models.TextField(blank=True)
     volume = models.IntegerField()
     weight = models.IntegerField()
     image_url = models.CharField(max_length=255, null=True, blank=True)
-    status = models.CharField(max_length=10, choices=Status.choices, default=Status.ACTIVE)
+    status = models.CharField(max_length=50, choices=Status.choices, default=Status.ACTIVE)
 
     class Meta:
         db_table = "goods"
@@ -73,7 +72,10 @@ class SpacexDelivery(models.Model):
         rockets_needed = ceil(total_weight_kg / 1000)
         """
         total_weight = sum(i.good.weight * i.count for i in self.items.select_related("good").all())
-        return (total_weight + 999) // 1000
+        total_volume = sum(i.good.volume * i.count for i in self.items.select_related("good").all())
+        rockets_by_weight = (total_weight + 999) // 1000
+        rockets_by_volume = (total_volume + 99) // 100
+        return max(rockets_by_weight, rockets_by_volume)
 
 
 class SpacexDeliveryCalculated(models.Model):
@@ -81,8 +83,6 @@ class SpacexDeliveryCalculated(models.Model):
     good = models.ForeignKey(Good, on_delete=models.PROTECT, related_name="request_items")
 
     count = models.IntegerField(default=1)
-    position = models.IntegerField(default=0)
-    is_main = models.BooleanField(default=False)
 
     class Meta:
         db_table = "spacex_delivery_calculated"
