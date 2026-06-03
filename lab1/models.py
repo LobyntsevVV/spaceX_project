@@ -88,5 +88,3 @@ class SpacexDeliveryCalculated(models.Model):
 
     def __str__(self) -> str:
         return f"{self.request_id} x {self.good_id} ({self.count})"
-
-# Create your models here.

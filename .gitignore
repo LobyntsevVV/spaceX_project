@@ -8,9 +8,7 @@ db.sqlite3
 /media
 /staticfiles
 
-# Migrations (можно исключить, если не хочешь загружать)
-*/migrations/*.py
-*/migrations/*.pyc
+# Migrations
 !*/migrations/__init__.py
 
 # Environment

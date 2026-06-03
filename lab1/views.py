@@ -1,4 +1,4 @@
-from django.db import connection, transaction
+''''from django.db import connection, transaction
 from django.http import Http404
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
@@ -160,4 +160,4 @@ def delete_request(request, request_id: int):
             ],
         )
 
-    return redirect("orders")
+    return redirect("orders")'''''
